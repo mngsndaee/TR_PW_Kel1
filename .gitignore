@@ -1,0 +1,17 @@
+# Konfigurasi lokal
+config/database.php
+
+# File sementara
+generate_hash.php
+.env
+*.log
+
+# Folder IDE/OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Upload folder
+uploads/*
+!uploads/.gitkeep
