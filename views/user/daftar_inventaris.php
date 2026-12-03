@@ -10,7 +10,7 @@ $pesan = $_SESSION['flash'] ?? ''; unset($_SESSION['flash']);
 <html>
 <head><title>Daftar Inventaris</title></head>
 <body>
-<p>Halo, <b><?= htmlspecialchars($_SESSION['nama']) ?></b> |
+<p>Halo, <b><?= htmlspecialchars($_SESSION['nama'] ?? 'Pengguna') ?></b> |
    <a href="riwayat.php">Riwayat Saya</a> |
    <?php if ($_SESSION['role']==='admin'): ?><a href="../admin/approval.php">Panel Admin</a> | <?php endif; ?>
    <a href="../auth/logout.php">Logout</a>
