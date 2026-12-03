@@ -12,56 +12,121 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 <html lang="id">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tambah Inventaris</title>
+    <link rel="stylesheet" href="../../public/css/style.css">
 </head>
-<body>
+<body class="admin-inventory-page">
 
-<h2>Tambah Inventaris</h2>
+<header class="admin-inventory-header">
+    <div class="admin-inventory-brand">
+        <div class="admin-inventory-logo">L</div>
+        <div>
+            <h2>Lab<span>Borrow</span></h2>
+            <p>Sistem Peminjaman Laboratorium</p>
+        </div>
+    </div>
 
-<form action="proses_inventaris.php" method="POST">
+    <nav class="admin-inventory-nav">
+        <a href="approval.php">Persetujuan</a>
+        <a href="inventaris.php" class="active">Kelola Inventaris</a>
+        <a href="../auth/logout.php">Logout</a>
+    </nav>
+</header>
 
-    <input type="hidden" name="aksi" value="tambah">
+<main class="add-inventory-container">
 
-    <label>Nama Inventaris</label><br>
-    <input type="text" name="nama" required>
-    <br><br>
+    <section class="add-inventory-banner">
+        <div>
+            <span class="add-inventory-eyebrow">MANAJEMEN INVENTARIS</span>
+            <h1>Tambah Inventaris</h1>
+            <p>Lengkapi informasi alat atau ruangan yang ingin ditambahkan.</p>
+        </div>
+        <div class="add-inventory-banner-icon">＋</div>
+    </section>
 
-    <label>Jenis</label><br>
-    <select name="jenis" required>
-        <option value="">-- Pilih Jenis --</option>
-        <option value="alat">Alat</option>
-        <option value="ruangan">Ruangan</option>
-    </select>
-    <br><br>
+    <div class="add-inventory-breadcrumb">
+        <a href="inventaris.php">Kelola Inventaris</a>
+        <span>/</span>
+        <strong>Tambah Inventaris</strong>
+    </div>
 
-    <label>Lokasi</label><br>
-    <input type="text" name="lokasi">
-    <br><br>
+    <section class="add-inventory-card">
+        <div class="add-inventory-card-heading">
+            <div>
+                <h2>Informasi Inventaris</h2>
+                <p>Isi seluruh informasi dengan benar sebelum menyimpan.</p>
+            </div>
+            <span class="add-inventory-required">* Wajib diisi</span>
+        </div>
 
-    <label>Jumlah Total</label><br>
-    <input type="number" name="jumlah_total" min="1" value="1" required>
-    <br><br>
+        <form action="proses_inventaris.php" method="POST" class="add-inventory-form">
 
-    <label>Jumlah Tersedia</label><br>
-    <input type="number" name="jumlah_tersedia" min="0" value="1" required>
-    <br><br>
+            <input type="hidden" name="aksi" value="tambah">
 
-    <label>Status</label><br>
-    <select name="status" required>
-        <option value="tersedia">Tersedia</option>
-        <option value="dipinjam">Dipinjam</option>
-        <option value="rusak">Rusak</option>
-    </select>
-    <br><br>
+            <div class="add-inventory-grid">
 
-    <label>Deskripsi</label><br>
-    <textarea name="deskripsi"></textarea>
-    <br><br>
+                <div class="add-inventory-field full">
+                    <label for="nama">Nama Inventaris <span>*</span></label>
+                    <input type="text" id="nama" name="nama"
+                           placeholder="Contoh: Laptop Lenovo" required>
+                </div>
 
-    <button type="submit">Simpan Inventaris</button>
-    <a href="inventaris.php">Batal</a>
+                <div class="add-inventory-field">
+                    <label for="jenis">Jenis Inventaris <span>*</span></label>
+                    <select id="jenis" name="jenis" required>
+                        <option value="">-- Pilih Jenis --</option>
+                        <option value="alat">Alat</option>
+                        <option value="ruangan">Ruangan</option>
+                    </select>
+                </div>
 
-</form>
+                <div class="add-inventory-field">
+                    <label for="lokasi">Lokasi</label>
+                    <input type="text" id="lokasi" name="lokasi"
+                           placeholder="Contoh: Laboratorium Komputer">
+                </div>
+
+                <div class="add-inventory-field">
+                    <label for="jumlah_total">Jumlah Total <span>*</span></label>
+                    <input type="number" id="jumlah_total" name="jumlah_total"
+                           min="1" value="1" required>
+                </div>
+
+                <div class="add-inventory-field">
+                    <label for="jumlah_tersedia">Jumlah Tersedia <span>*</span></label>
+                    <input type="number" id="jumlah_tersedia" name="jumlah_tersedia"
+                           min="0" value="1" required>
+                </div>
+
+                <div class="add-inventory-field full">
+                    <label for="status">Status <span>*</span></label>
+                    <select id="status" name="status" required>
+                        <option value="tersedia">Tersedia</option>
+                        <option value="dipinjam">Dipinjam</option>
+                        <option value="rusak">Rusak</option>
+                    </select>
+                </div>
+
+                <div class="add-inventory-field full">
+                    <label for="deskripsi">Deskripsi</label>
+                    <textarea id="deskripsi" name="deskripsi" rows="4"
+                              placeholder="Tambahkan keterangan inventaris jika diperlukan..."></textarea>
+                </div>
+
+            </div>
+
+            <div class="add-inventory-actions">
+                <a href="inventaris.php" class="add-inventory-cancel">Batal</a>
+                <button type="submit" class="add-inventory-submit">
+                    Simpan Inventaris
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+</main>
 
 </body>
 </html>
