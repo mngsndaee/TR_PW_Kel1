@@ -13,7 +13,8 @@ $pesan = $_SESSION['flash'] ?? ''; unset($_SESSION['flash']);
 <html>
 <head><title>Panel Admin - Approval</title></head>
 <body>
-<p>Admin: <b><?= htmlspecialchars($_SESSION['nama']) ?></b> |
+<<p>Admin: <b><?= htmlspecialchars($_SESSION['nama']) ?></b> |
+   <a href="inventaris.php">Kelola Inventaris</a> |
    <a href="../user/daftar_inventaris.php">Lihat Inventaris</a> |
    <a href="../auth/logout.php">Logout</a>
 </p>
