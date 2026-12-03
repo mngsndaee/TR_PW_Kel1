@@ -11,6 +11,29 @@ require_once __DIR__ . '/../../controllers/PeminjamanController.php';
 
 $controller = new PeminjamanController();
 $riwayat = $controller->getPeminjamanByUser($_SESSION['user_id']);
+
+$namaUser = $_SESSION['nama'] ?? 'Pengguna';
+
+// Menghitung jumlah peminjaman berdasarkan status
+$totalRiwayat = count($riwayat);
+$totalPending = 0;
+$totalDisetujui = 0;
+$totalDitolak = 0;
+$totalSelesai = 0;
+
+foreach ($riwayat as $r) {
+    $statusHitung = strtolower($r['status'] ?? '');
+
+    if ($statusHitung === 'pending') {
+        $totalPending++;
+    } elseif ($statusHitung === 'disetujui') {
+        $totalDisetujui++;
+    } elseif ($statusHitung === 'ditolak') {
+        $totalDitolak++;
+    } elseif ($statusHitung === 'selesai') {
+        $totalSelesai++;
+    }
+}
 ?>
 
 <!DOCTYPE html>
@@ -18,217 +41,190 @@ $riwayat = $controller->getPeminjamanByUser($_SESSION['user_id']);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Riwayat Peminjaman</title>
+    <title>Riwayat Peminjaman | LabPinjam</title>
 
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            padding: 30px;
-            font-family: Arial, sans-serif;
-            background: #f4f6f9;
-            color: #333;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 15px;
-            margin-bottom: 25px;
-        }
-
-        h2 {
-            margin-bottom: 8px;
-            color: #26364a;
-        }
-
-        .subtitle {
-            color: #777;
-            margin-top: 0;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 11px 17px;
-            background: #2563eb;
-            color: white;
-            text-decoration: none;
-            border-radius: 7px;
-        }
-
-        .card {
-            background: white;
-            padding: 22px;
-            border-radius: 12px;
-            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 750px;
-        }
-
-        th, td {
-            padding: 14px 12px;
-            text-align: left;
-            border-bottom: 1px solid #eee;
-        }
-
-        th {
-            background: #f1f5f9;
-            color: #334155;
-        }
-
-        tr:hover {
-            background: #f8fafc;
-        }
-
-        .status {
-            display: inline-block;
-            padding: 6px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-        }
-
-        .pending {
-            background: #fef3c7;
-            color: #92400e;
-        }
-
-        .disetujui {
-            background: #dcfce7;
-            color: #166534;
-        }
-
-        .ditolak {
-            background: #fee2e2;
-            color: #991b1b;
-        }
-
-        .selesai {
-            background: #dbeafe;
-            color: #1e40af;
-        }
-
-        .kosong {
-            text-align: center;
-            padding: 35px;
-            color: #777;
-        }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 15px;
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="../../public/css/style.css">
 </head>
 
-<body>
-<div class="container">
+<body class="history-page">
 
-    <div class="header">
-        <div>
-            <h2>Riwayat Peminjaman</h2>
-            <p class="subtitle">
-                Halo, <?= htmlspecialchars($_SESSION['nama']) ?>!
-                Berikut daftar peminjaman kamu.
+<header class="main-header">
+    <div class="header-content">
+        <a href="daftar_inventaris.php" class="brand">
+            <span class="brand-icon">L</span>
+            <span>Lab<span class="brand-highlight">Pinjam</span></span>
+        </a>
+
+        <nav class="main-nav">
+            <a href="daftar_inventaris.php">Inventaris</a>
+            <a href="riwayat.php" class="active">Riwayat Peminjaman</a>
+            <a href="../auth/logout.php" class="logout-link">Keluar</a>
+        </nav>
+    </div>
+</header>
+
+<main class="history-container">
+
+    <!-- Banner Selamat Datang -->
+    <section class="welcome-section">
+        <div class="welcome-content">
+            <span class="welcome-label">RIWAYAT PEMINJAMAN</span>
+            <h1>Riwayat Peminjaman</h1>
+            <p>
+                Halo, <?= htmlspecialchars($namaUser) ?>!
+                Pantau semua pengajuan peminjaman alat dan ruangan laboratorium kamu di sini.
             </p>
         </div>
 
-        <a href="daftar_inventaris.php" class="btn">
-            &larr; Kembali ke Inventaris
-        </a>
-    </div>
+        <div class="welcome-decoration">▤</div>
+    </section>
 
-    <div class="card">
+    <!-- Statistik -->
+    <section class="history-stats">
+
+        <div class="history-stat-card">
+            <div class="history-stat-icon icon-total">▤</div>
+            <div>
+                <p>Total Pengajuan</p>
+                <h2><?= $totalRiwayat ?></h2>
+            </div>
+        </div>
+
+        <div class="history-stat-card">
+            <div class="history-stat-icon icon-pending">◷</div>
+            <div>
+                <p>Menunggu</p>
+                <h2><?= $totalPending ?></h2>
+            </div>
+        </div>
+
+        <div class="history-stat-card">
+            <div class="history-stat-icon icon-approved">✓</div>
+            <div>
+                <p>Disetujui</p>
+                <h2><?= $totalDisetujui ?></h2>
+            </div>
+        </div>
+
+        <div class="history-stat-card">
+            <div class="history-stat-icon icon-finished">★</div>
+            <div>
+                <p>Selesai</p>
+                <h2><?= $totalSelesai ?></h2>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Tabel Riwayat -->
+    <section class="history-content">
+
+        <div class="history-section-heading">
+            <div>
+                <h2>Daftar Riwayat</h2>
+                <p>Informasi seluruh pengajuan peminjaman kamu.</p>
+            </div>
+
+            <a href="daftar_inventaris.php" class="history-back-button">
+                ← Kembali ke Inventaris
+            </a>
+        </div>
 
         <?php if (empty($riwayat)): ?>
 
-            <div class="kosong">
+            <div class="history-empty">
+                <div class="empty-icon">▤</div>
                 <h3>Belum Ada Riwayat Peminjaman</h3>
-                <p>Kamu belum pernah mengajukan peminjaman alat atau ruangan.</p>
-                <a href="daftar_inventaris.php" class="btn">
+                <p>
+                    Kamu belum pernah mengajukan peminjaman alat atau ruangan.
+                    Yuk, mulai ajukan peminjaman sekarang!
+                </p>
+
+                <a href="daftar_inventaris.php" class="history-primary-button">
                     Lihat Inventaris
                 </a>
             </div>
 
         <?php else: ?>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nama Inventaris</th>
-                        <th>Jenis</th>
-                        <th>Tanggal Pinjam</th>
-                        <th>Tanggal Kembali</th>
-                        <th>Jam</th>
-                        <th>Keperluan</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
+            <div class="history-table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>Nama Inventaris</th>
+                            <th>Jenis</th>
+                            <th>Tanggal Pinjam</th>
+                            <th>Tanggal Kembali</th>
+                            <th>Jam</th>
+                            <th>Keperluan</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
 
-                <tbody>
-                    <?php foreach ($riwayat as $i => $r): ?>
-                    <?php
-                        $status = strtolower($r['status']);
-                        $kelas = in_array(
-                            $status,
-                            ['pending', 'disetujui', 'ditolak', 'selesai']
-                        ) ? $status : '';
-                    ?>
+                    <tbody>
+                        <?php foreach ($riwayat as $i => $r): ?>
+                            <?php
+                                $status = strtolower($r['status'] ?? '');
 
-                    <tr>
-                        <td><?= $i + 1 ?></td>
+                                $kelasStatus = in_array(
+                                    $status,
+                                    ['pending', 'disetujui', 'ditolak', 'selesai']
+                                ) ? $status : 'lainnya';
+                            ?>
 
-                        <td>
-                            <?= htmlspecialchars($r['nama_item']) ?>
-                        </td>
+                            <tr>
+                                <td><?= $i + 1 ?></td>
 
-                        <td>
-                            <?= htmlspecialchars($r['jenis']) ?>
-                        </td>
+                                <td class="history-item-name">
+                                    <?= htmlspecialchars($r['nama_item'] ?? '-') ?>
+                                </td>
 
-                        <td><?= htmlspecialchars($r['tanggal_pinjam']) ?></td>
+                                <td>
+                                    <span class="history-type">
+                                        <?= htmlspecialchars(ucfirst($r['jenis'] ?? '-')) ?>
+                                    </span>
+                                </td>
 
-                        <td><?= htmlspecialchars($r['tanggal_kembali']) ?></td>
+                                <td>
+                                    <?= htmlspecialchars($r['tanggal_pinjam'] ?? '-') ?>
+                                </td>
 
-                        <td>
-                            <?= htmlspecialchars($r['jam_mulai']) ?>
-                            -
-                            <?= htmlspecialchars($r['jam_selesai']) ?>
-                        </td>
+                                <td>
+                                    <?= htmlspecialchars($r['tanggal_kembali'] ?? '-') ?>
+                                </td>
 
-                        <td><?= htmlspecialchars($r['keperluan']) ?></td>
+                                <td class="history-time">
+                                    <?= htmlspecialchars($r['jam_mulai'] ?? '-') ?>
+                                    -
+                                    <?= htmlspecialchars($r['jam_selesai'] ?? '-') ?>
+                                </td>
 
-                        <td>
-                            <span class="status <?= $kelas ?>">
-                                <?= htmlspecialchars(ucfirst($status)) ?>
-                            </span>
-                        </td>
-                    </tr>
+                                <td class="history-purpose">
+                                    <?= htmlspecialchars($r['keperluan'] ?? '-') ?>
+                                </td>
 
-                    <?php endforeach; ?>
-                </tbody>
-            </table>
+                                <td>
+                                    <span class="history-status <?= $kelasStatus ?>">
+                                        <?= htmlspecialchars(ucfirst($status ?: 'Tidak diketahui')) ?>
+                                    </span>
+                                </td>
+                            </tr>
+
+                        <?php endforeach; ?>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="history-table-footer">
+                Menampilkan <?= $totalRiwayat ?> data peminjaman.
+            </div>
 
         <?php endif; ?>
 
-    </div>
-</div>
+    </section>
+
+</main>
+
 </body>
 </html>
