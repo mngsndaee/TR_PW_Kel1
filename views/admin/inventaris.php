@@ -41,7 +41,7 @@ foreach ($rows as $r) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Inventaris | LabPinjam</title>
 
-    <link rel="stylesheet" href="../../public/css/style.css">
+    <link rel="stylesheet" href="../../public/css/style.css?v=2">
 </head>
 
 <body class="admin-inventory-page">
@@ -226,6 +226,7 @@ foreach ($rows as $r) {
 
                                         <form method="POST"
                                               action="proses_inventaris.php"
+                                              class="inventory-delete-form"
                                               onsubmit="return confirm('Yakin ingin menghapus inventaris ini?')">
 
                                             <input type="hidden" name="aksi" value="hapus">

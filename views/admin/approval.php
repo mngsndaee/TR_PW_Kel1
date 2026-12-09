@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -29,7 +28,7 @@ $totalDisetujui = count($disetujui);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Panel Admin | LabPinjam</title>
 
-    <link rel="stylesheet" href="../../public/css/style.css">
+    <link rel="stylesheet" href="../../public/css/style.css?v=2">
 </head>
 
 <body class="approval-page">
@@ -71,7 +70,7 @@ $totalDisetujui = count($disetujui);
     <!-- Pesan Notifikasi -->
     <?php if ($pesan): ?>
         <div class="approval-alert">
-            <span>✓</span>
+            <span>ℹ</span>
             <?= htmlspecialchars($pesan) ?>
         </div>
     <?php endif; ?>
@@ -103,7 +102,7 @@ $totalDisetujui = count($disetujui);
         <div class="approval-heading">
             <div>
                 <h2>Pengajuan Menunggu Approval</h2>
-                <p>Periksa pengajuan pengguna dan tentukan persetujuannya.</p>
+                <p>Periksa pengajuan pengguna, berikan catatan/alasan, dan tentukan persetujuannya.</p>
             </div>
 
             <span class="approval-count">
@@ -128,10 +127,11 @@ $totalDisetujui = count($disetujui);
                             <th>No</th>
                             <th>Pemohon</th>
                             <th>Inventaris</th>
+                            <th>Jumlah</th>
                             <th>Tanggal</th>
                             <th>Jam</th>
                             <th>Keperluan</th>
-                            <th>Aksi</th>
+                            <th>Catatan & Aksi</th>
                         </tr>
                     </thead>
 
@@ -153,6 +153,13 @@ $totalDisetujui = count($disetujui);
                                     </span>
                                 </td>
 
+                                <td>
+                                    <strong><?= (int)($p['jumlah'] ?? 1) ?></strong> unit
+                                    <div style="font-size: 11px; color: #64748b;">
+                                        (Stok: <?= (int)($p['jumlah_tersedia'] ?? 0) ?>)
+                                    </div>
+                                </td>
+
                                 <td class="approval-date">
                                     <?= htmlspecialchars($p['tanggal_pinjam'] ?? '-') ?>
                                     <span>s/d</span>
@@ -160,9 +167,9 @@ $totalDisetujui = count($disetujui);
                                 </td>
 
                                 <td class="approval-date">
-                                    <?= htmlspecialchars($p['jam_mulai'] ?? '-') ?>
+                                    <?= htmlspecialchars(substr($p['jam_mulai'] ?? '-', 0, 5)) ?>
                                     -
-                                    <?= htmlspecialchars($p['jam_selesai'] ?? '-') ?>
+                                    <?= htmlspecialchars(substr($p['jam_selesai'] ?? '-', 0, 5)) ?>
                                 </td>
 
                                 <td class="approval-purpose">
@@ -170,18 +177,25 @@ $totalDisetujui = count($disetujui);
                                 </td>
 
                                 <td>
-                                    <form method="POST" action="proses_approval.php" class="approval-actions">
+                                    <form method="POST" action="proses_approval.php" class="approval-note-form">
                                         <input type="hidden" name="id" value="<?= (int)$p['id'] ?>">
 
-                                        <button type="submit" name="aksi" value="setuju"
-                                            class="approval-btn approve-btn">
-                                            ✓ Setuju
-                                        </button>
+                                        <textarea name="catatan_admin"
+                                                  rows="3"
+                                                  class="approval-note-input"
+                                                  placeholder="Catatan jika disetujui (syarat/kondisi) atau alasan jika ditolak (wajib saat tolak)..."></textarea>
 
-                                        <button type="submit" name="aksi" value="tolak"
-                                            class="approval-btn reject-btn">
-                                            ✕ Tolak
-                                        </button>
+                                        <div class="approval-actions">
+                                            <button type="submit" name="aksi" value="setuju"
+                                                class="approval-btn approve-btn">
+                                                ✓ Setuju
+                                            </button>
+
+                                            <button type="submit" name="aksi" value="tolak"
+                                                class="approval-btn reject-btn">
+                                                ✕ Tolak
+                                            </button>
+                                        </div>
                                     </form>
                                 </td>
                             </tr>
@@ -225,13 +239,19 @@ $totalDisetujui = count($disetujui);
                             <th>No</th>
                             <th>Pemohon</th>
                             <th>Inventaris</th>
-                            <th>Tanggal Peminjaman</th>
+                            <th>Jumlah</th>
+                            <th>Jadwal Peminjaman</th>
+                            <th>Catatan Admin</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
 
                     <tbody>
                         <?php foreach ($disetujui as $i => $p): ?>
+                            <?php
+                                $deadlineTs = strtotime(($p['tanggal_kembali'] ?? '') . ' ' . ($p['jam_selesai'] ?? ''));
+                                $isLate = $deadlineTs && (time() > $deadlineTs);
+                            ?>
                             <tr>
                                 <td><?= $i + 1 ?></td>
 
@@ -245,10 +265,26 @@ $totalDisetujui = count($disetujui);
                                     </strong>
                                 </td>
 
+                                <td>
+                                    <strong><?= (int)($p['jumlah'] ?? 1) ?></strong> unit
+                                </td>
+
                                 <td class="approval-date">
                                     <?= htmlspecialchars($p['tanggal_pinjam'] ?? '-') ?>
                                     <span>s/d</span>
                                     <?= htmlspecialchars($p['tanggal_kembali'] ?? '-') ?>
+                                    <div style="font-size: 11px; color: #64748b; margin-top: 3px;">
+                                        <?= htmlspecialchars(substr($p['jam_mulai'] ?? '-', 0, 5)) ?> - <?= htmlspecialchars(substr($p['jam_selesai'] ?? '-', 0, 5)) ?>
+                                    </div>
+                                    <?php if ($isLate): ?>
+                                        <span class="return-note-badge overdue" style="margin-top: 4px;">
+                                            ⚠ Belum Dikembalikan (Terlambat)
+                                        </span>
+                                    <?php endif; ?>
+                                </td>
+
+                                <td class="approval-purpose">
+                                    <?= !empty(trim($p['catatan_admin'] ?? '')) ? nl2br(htmlspecialchars($p['catatan_admin'])) : '-' ?>
                                 </td>
 
                                 <td>
@@ -272,6 +308,22 @@ $totalDisetujui = count($disetujui);
     </section>
 
 </main>
+
+<script>
+document.querySelectorAll('.approval-note-form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+        const submitter = e.submitter;
+        if (submitter && submitter.value === 'tolak') {
+            const noteInput = form.querySelector('textarea[name="catatan_admin"]');
+            if (!noteInput || noteInput.value.trim() === '') {
+                e.preventDefault();
+                alert('Harap isi alasan penolakan pada kolom catatan terlebih dahulu!');
+                if (noteInput) noteInput.focus();
+            }
+        }
+    });
+});
+</script>
 
 </body>
 </html>
