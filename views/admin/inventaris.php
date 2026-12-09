@@ -12,8 +12,9 @@ require_once __DIR__ . '/../../controllers/AdminController.php';
 $c = new AdminController();
 $rows = $c->getAllInventaris();
 
-$pesan = $_SESSION['flash'] ?? '';
-unset($_SESSION['flash']);
+$pesan = $_SESSION['pesan_inventaris'] ?? '';
+unset($_SESSION['pesan_inventaris']);
+
 
 $namaAdmin = $_SESSION['nama'] ?? 'Admin';
 
