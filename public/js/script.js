@@ -22,10 +22,13 @@ if (formPinjam) {
         const jm = document.getElementById('jam_mulai').value;
         const js = document.getElementById('jam_selesai').value;
         const jumlahInput = document.getElementById('jumlah');
-        const today = new Date().toISOString().split('T')[0];
+        const now = new Date();
+        const today = now.getFullYear() + '-' +
+        String(now.getMonth() + 1).padStart(2, '0') + '-' +
+        String(now.getDate()).padStart(2, '0');
 
         if (!tp || !tk) { alert('Tanggal wajib diisi!'); e.preventDefault(); return; }
-        if (tp < today) { alert('Tanggal pinjam tidak boleh di masa lalu!'); e.preventDefault(); return; }
+        if (tp < today) {alert('Tanggal pinjam tidak boleh sebelum hari ini!');e.preventDefault(); return; }
         if (tk < tp) { alert('Tanggal kembali tidak boleh sebelum tanggal pinjam!'); e.preventDefault(); return; }
 
         const startDateTime = new Date(tp + 'T' + jm);
