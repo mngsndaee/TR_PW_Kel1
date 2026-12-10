@@ -266,6 +266,23 @@ body.login-page {
     font-size: 15px;
 }
 
+.login-link {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 14px;
+    color: #64748b;
+}
+
+.login-link a {
+    color: #2563eb;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.login-link a:hover {
+    text-decoration: underline;
+}
+
 .login-bottom {
     margin-top: 45px;
     text-align: center;

@@ -8,6 +8,9 @@ if (isset($_SESSION['user_id'])) {
 }
 
 $error = '';
+$success = $_SESSION['flash_register'] ?? '';
+unset($_SESSION['flash_register']);
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $auth = new AuthController();
     $res  = $auth->login($_POST['username'], $_POST['password']);
@@ -57,6 +60,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p>Silakan masuk ke akun Anda</p>
         </div>
 
+        <?php if ($success): ?>
+            <p class="success"><?= htmlspecialchars($success) ?></p>
+        <?php endif; ?>
+
         <?php if ($error): ?>
             <p class="error"><?= htmlspecialchars($error) ?></p>
         <?php endif; ?>
@@ -72,6 +79,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             <button type="submit">Masuk ke Sistem</button>
         </form>
+
+        <div class="login-link">
+            Belum punya akun? <a href="register.php">Daftar sekarang</a>
+        </div>
 
         <div class="login-bottom">
             <p>© 2026 Sistem Peminjaman Laboratorium</p>
