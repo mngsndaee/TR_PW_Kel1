@@ -5,7 +5,7 @@ class Database {
     private $host = "localhost";
     private $db   = "db_lab";
     private $user = "root";
-    private $pass = "";        // <-- isi sesuai MySQL lokal masing-masing
+    private $pass = "";
     public $conn;
 
     public function __construct() {
@@ -34,7 +34,6 @@ class Database {
                 $this->conn->exec("ALTER TABLE peminjaman ADD COLUMN notif_dibaca TINYINT(1) NOT NULL DEFAULT 0 AFTER catatan_admin");
             }
         } catch (PDOException $e) {
-            // Abaikan jika tabel belum dibuat
         }
     }
 }

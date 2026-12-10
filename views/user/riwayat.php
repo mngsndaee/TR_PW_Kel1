@@ -137,7 +137,6 @@ foreach ($riwayat as $r) {
         <div class="welcome-decoration">▤</div>
     </section>
 
-    <!-- Warning Melebihi Jam Peminjaman & Alert 5 Jam Sebelum Selesai -->
     <?php if (!empty($warningTerlambat) || !empty($alertLimaJam)): ?>
         <section class="return-banner-stack">
             <?php foreach ($warningTerlambat as $w): ?>
@@ -174,7 +173,6 @@ foreach ($riwayat as $r) {
         </section>
     <?php endif; ?>
 
-    <!-- Text Box Pemberitahuan Status Pengajuan (Disetujui / Ditolak) dengan Tombol Silang (X) -->
     <?php if (!empty($notifikasiList)): ?>
         <section class="user-notif-stack" id="userNotifStack">
             <?php foreach ($notifikasiList as $n): ?>
@@ -223,7 +221,6 @@ foreach ($riwayat as $r) {
         </section>
     <?php endif; ?>
 
-    <!-- Statistik -->
     <section class="history-stats">
 
         <div class="history-stat-card">
@@ -260,7 +257,6 @@ foreach ($riwayat as $r) {
 
     </section>
 
-    <!-- Tabel Riwayat -->
     <section class="history-content">
 
         <div class="history-section-heading">
@@ -420,7 +416,6 @@ foreach ($riwayat as $r) {
 
 <script>
 document.addEventListener('DOMContentLoaded', function () {
-    // AJAX dismiss untuk tombol silang (X) pemberitahuan agar langsung hilang mulus
     document.querySelectorAll('.notif-dismiss-form').forEach(function (form) {
         form.addEventListener('submit', function (e) {
             e.preventDefault();
@@ -450,7 +445,6 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // Browser alert sekali per sesi jika ada warning terlambat atau alert < 5 jam
     const overdueCount = <?= count($warningTerlambat) ?>;
     const soonCount = <?= count($alertLimaJam) ?>;
     if ((overdueCount > 0 || soonCount > 0) && !sessionStorage.getItem('labpinjam_return_alert_shown')) {

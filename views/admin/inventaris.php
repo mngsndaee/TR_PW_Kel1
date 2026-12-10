@@ -18,7 +18,6 @@ unset($_SESSION['pesan_inventaris']);
 
 $namaAdmin = $_SESSION['nama'] ?? 'Admin';
 
-// Menghitung statistik inventaris
 $totalInventaris = count($rows);
 $totalAlat = 0;
 $totalRuangan = 0;
@@ -67,7 +66,6 @@ foreach ($rows as $r) {
 
 <main class="admin-inventory-container">
 
-    <!-- Banner -->
     <section class="welcome-section">
         <div class="welcome-content">
             <span class="welcome-label">ADMINISTRATOR PANEL</span>
@@ -91,7 +89,6 @@ foreach ($rows as $r) {
         </div>
     <?php endif; ?>
 
-    <!-- Statistik -->
     <section class="admin-inventory-stats">
 
         <div class="admin-inventory-stat">
@@ -128,7 +125,6 @@ foreach ($rows as $r) {
 
     </section>
 
-    <!-- Tabel Inventaris -->
     <section class="admin-inventory-content">
 
         <div class="admin-inventory-heading">

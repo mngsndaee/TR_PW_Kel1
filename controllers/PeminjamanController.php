@@ -11,7 +11,6 @@ class PeminjamanController {
     
     public function cekBentrok($ruangan_alat_id, $tgl_pinjam, $tgl_kembali, $jam_mulai, $jam_selesai, $jumlah_diminta = 1) {
 
-    // Ambil jenis dan total stok inventaris
     $stmtItem = $this->conn->prepare(
         "SELECT jenis, jumlah_total
          FROM ruangan_alat
@@ -50,12 +49,10 @@ class PeminjamanController {
         $stmt->fetch(PDO::FETCH_ASSOC)['total_terpakai'] ?? 0
     );
 
-    // Ruangan hanya boleh digunakan satu peminjam pada satu waktu
     if ($item['jenis'] === 'ruangan') {
         return ($totalTerpakai + $jumlah_diminta) > 1;
     }
 
-    // Alat boleh dipinjam bersamaan selama stok mencukupi
     return ($totalTerpakai + $jumlah_diminta) > $jumlahTotal;
     }
 
@@ -69,7 +66,6 @@ class PeminjamanController {
         return ['status' => false, 'msg' => 'Jumlah pinjam minimal 1 unit.'];
     }
 
-    // Ambil data inventaris
     $stmtItem = $this->conn->prepare(
         "SELECT nama, jenis, jumlah_total, status
          FROM ruangan_alat
@@ -91,7 +87,6 @@ class PeminjamanController {
         return ['status' => false, 'msg' => 'Jumlah pinjam melebihi stok total inventaris.'];
     }
 
-    // Validasi tanggal
     $tglPinjam = DateTime::createFromFormat('!Y-m-d', $data['tanggal_pinjam']);
     $tglKembali = DateTime::createFromFormat('!Y-m-d', $data['tanggal_kembali']);
 
@@ -111,7 +106,6 @@ class PeminjamanController {
         return ['status' => false, 'msg' => 'Tanggal kembali tidak boleh sebelum tanggal pinjam.'];
     }
 
-    // Validasi jam
     $jamMulai = DateTime::createFromFormat('!H:i', $data['jam_mulai']);
     $jamSelesai = DateTime::createFromFormat('!H:i', $data['jam_selesai']);
 
@@ -135,7 +129,6 @@ class PeminjamanController {
         return ['status' => false, 'msg' => 'Waktu selesai harus lebih besar dari waktu mulai.'];
     }
 
-    // Periksa bentrok berdasarkan jadwal dan stok
     if ($this->cekBentrok(
         $data['ruangan_alat_id'],
         $data['tanggal_pinjam'],
@@ -147,7 +140,6 @@ class PeminjamanController {
         return ['status' => false, 'msg' => 'Jadwal bentrok atau stok inventaris pada jadwal tersebut tidak mencukupi.'];
     }
 
-    // Simpan pengajuan
     $sql = "INSERT INTO peminjaman
             (user_id, ruangan_alat_id, jumlah, tanggal_pinjam, tanggal_kembali,
              jam_mulai, jam_selesai, keperluan, status, notif_dibaca)

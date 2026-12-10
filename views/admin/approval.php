@@ -96,7 +96,6 @@ $totalDisetujui = count($disetujui);
 
     </section>
 
-    <!-- Pengajuan Pending -->
     <section class="approval-content">
 
         <div class="approval-heading">
@@ -208,7 +207,6 @@ $totalDisetujui = count($disetujui);
 
     </section>
 
-    <!-- Peminjaman Disetujui -->
     <section class="approval-content approved-section">
 
         <div class="approval-heading">

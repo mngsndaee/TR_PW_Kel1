@@ -1,7 +1,4 @@
 
-/* =========================
-   STYLE UTAMA SISTEM LAB
-========================= */
 
 * {
     margin: 0;
@@ -17,7 +14,7 @@ body {
     padding: 30px;
 }
 
-/* Judul */
+
 h1, h2, h3 {
     color: #17365d;
     margin-bottom: 20px;
@@ -27,7 +24,6 @@ h2 {
     font-size: 25px;
 }
 
-/* Navigasi */
 p {
     margin-bottom: 20px;
 }
@@ -43,7 +39,6 @@ a:hover {
     text-decoration: underline;
 }
 
-/* Tombol */
 button {
     background: #2563eb;
     color: white;
@@ -64,7 +59,6 @@ button:active {
     transform: scale(0.98);
 }
 
-/* Input dan Form */
 input, select, textarea {
     width: 100%;
     max-width: 450px;
@@ -88,7 +82,6 @@ textarea {
     resize: vertical;
 }
 
-/* Tabel */
 table {
     width: 100%;
     border-collapse: collapse;
@@ -115,7 +108,6 @@ tr:hover td {
     background: #f8fafc;
 }
 
-/* Form dan Kontainer */
 form {
     margin-bottom: 15px;
 }
@@ -126,7 +118,6 @@ hr {
     margin: 25px 0;
 }
 
-/* Pesan */
 .success {
     background: #dcfce7;
     color: #166534;
@@ -143,7 +134,6 @@ hr {
     margin: 15px 0;
 }
 
-/* Tampilan HP */
 @media (max-width: 768px) {
     body {
         padding: 15px;
@@ -160,10 +150,6 @@ hr {
     }
 }
 
-
-/* =========================
-   LOGIN PAGE MODERN
-========================= */
 
 body.login-page {
     min-height: 100vh;
@@ -318,9 +304,6 @@ body.login-page {
 }
 
 
-/* =========================
-   HALAMAN DAFTAR INVENTARIS
-========================= */
 
 .inventory-page {
     padding: 35px;
@@ -376,7 +359,6 @@ body.login-page {
 }
 
 
-/* ===== INVENTARIS PREMIUM DESIGN ===== */
 
 body.inventory-page {
     background: #f4f7fc;
@@ -384,7 +366,6 @@ body.inventory-page {
     color: #25344a;
 }
 
-/* Navigasi atas */
 .inventory-page > p:first-child {
     background: white;
     padding: 20px 25px;
@@ -399,7 +380,6 @@ body.inventory-page {
     font-size: 14px;
 }
 
-/* Judul halaman */
 .inventory-page h2 {
     font-size: 30px;
     margin-top: 40px;
@@ -417,7 +397,6 @@ body.inventory-page {
     margin-top: 12px;
 }
 
-/* Pencarian */
 .inventory-page #searchBox,
 .inventory-page #filterJenis {
     max-width: none;
@@ -438,7 +417,6 @@ body.inventory-page {
     min-width: 180px;
 }
 
-/* Tabel */
 .inventory-page table {
     border-collapse: separate;
     border-spacing: 0;
@@ -468,7 +446,6 @@ body.inventory-page {
     background: #f0f6ff;
 }
 
-/* Tombol pinjam */
 .inventory-page td a {
     background: #2563eb;
     padding: 9px 18px;
@@ -482,7 +459,6 @@ body.inventory-page {
     transform: translateY(-2px);
 }
 
-/* Responsif */
 @media (max-width: 768px) {
     body.inventory-page {
         padding: 18px;
@@ -500,7 +476,6 @@ body.inventory-page {
 }
 
 
-/* ===== DASHBOARD INVENTARIS BARU ===== */
 
 body.inventory-page {
     padding: 0;
@@ -508,7 +483,6 @@ body.inventory-page {
     color: #263750;
 }
 
-/* Header */
 .main-header {
     background: #ffffff;
     padding: 18px 5%;
@@ -569,14 +543,12 @@ body.inventory-page {
     color: #dc2626;
 }
 
-/* Konten */
 .dashboard-content {
     max-width: 1250px;
     margin: 35px auto;
     padding: 0 25px;
 }
 
-/* Sambutan */
 .welcome-section {
     background: linear-gradient(120deg, #17365d, #2563eb);
     color: white;
@@ -613,7 +585,6 @@ body.inventory-page {
     border-radius: 20px;
 }
 
-/* Statistik */
 .stats-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -644,7 +615,6 @@ body.inventory-page {
     color: #94a3b8;
 }
 
-/* Bagian tabel */
 .inventory-section {
     background: white;
     padding: 28px;
@@ -679,7 +649,6 @@ body.inventory-page {
     margin: 0;
 }
 
-/* Tabel */
 .table-container {
     overflow-x: auto;
 }
@@ -773,9 +742,6 @@ body.inventory-page {
 }
 
 
-/* =================================
-   FORM PEMINJAMAN - PREMIUM DESIGN
-================================= */
 
 body.form-pinjam-page {
     padding: 0;
@@ -791,7 +757,6 @@ body.form-pinjam-page {
     font-size: 14px;
 }
 
-/* Informasi barang */
 .form-item-info {
     display: flex;
     align-items: center;
@@ -833,7 +798,6 @@ body.form-pinjam-page {
     margin: 0;
 }
 
-/* Kartu form */
 .loan-form-section {
     background: white;
     padding: 32px;
@@ -855,7 +819,6 @@ body.form-pinjam-page {
     font-size: 13px;
 }
 
-/* Grid form */
 .loan-form-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -951,9 +914,6 @@ body.form-pinjam-page {
 }
 
 
-/* =========================================
-   HALAMAN RIWAYAT PEMINJAMAN
-========================================= */
 
 .history-page {
     background: #f4f7fc;
@@ -966,7 +926,6 @@ body.form-pinjam-page {
     margin: 32px auto 60px;
 }
 
-/* Banner */
 .history-page .welcome-section {
     position: relative;
     overflow: hidden;
@@ -1014,7 +973,6 @@ body.form-pinjam-page {
     color: rgba(255,255,255,0.12);
 }
 
-/* Statistik */
 .history-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -1141,7 +1099,6 @@ body.form-pinjam-page {
     transform: translateY(-2px);
 }
 
-/* Tabel */
 .history-table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -1210,7 +1167,6 @@ body.form-pinjam-page {
     line-height: 1.6;
 }
 
-/* Status */
 .history-status {
     display: inline-block;
     padding: 6px 11px;
@@ -1261,7 +1217,6 @@ body.form-pinjam-page {
     font-size: 12px;
 }
 
-/* Tampilan Kosong */
 .history-empty {
     text-align: center;
     padding: 55px 20px;
@@ -1297,7 +1252,6 @@ body.form-pinjam-page {
     line-height: 1.7;
 }
 
-/* Responsif */
 @media (max-width: 900px) {
     .history-stats {
         grid-template-columns: repeat(2, 1fr);
@@ -1360,10 +1314,6 @@ body.form-pinjam-page {
 }
 
 
-/* =========================================
-   HALAMAN ADMIN APPROVAL
-========================================= */
-
 .approval-page {
     min-height: 100vh;
     background: #f4f7fc;
@@ -1424,7 +1374,6 @@ body.form-pinjam-page {
     color: rgba(255,255,255,0.12);
 }
 
-/* Notifikasi */
 .approval-alert {
     display: flex;
     align-items: center;
@@ -1443,7 +1392,6 @@ body.form-pinjam-page {
     font-size: 18px;
 }
 
-/* Statistik */
 .approval-stats {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1540,7 +1488,6 @@ body.form-pinjam-page {
     color: #15803d;
 }
 
-/* Tabel */
 .approval-table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -1620,7 +1567,6 @@ body.form-pinjam-page {
     line-height: 1.6;
 }
 
-/* Tombol Aksi */
 .approval-actions {
     display: flex;
     gap: 7px;
@@ -1665,7 +1611,6 @@ body.form-pinjam-page {
     background: #fecaca;
 }
 
-/* Tampilan Kosong */
 .approval-empty {
     padding: 45px 20px;
     text-align: center;
@@ -1699,7 +1644,6 @@ body.form-pinjam-page {
     font-size: 13px;
 }
 
-/* Responsif */
 @media (max-width: 700px) {
     .approval-container {
         width: calc(100% - 30px);
@@ -1732,10 +1676,6 @@ body.form-pinjam-page {
 }
 
 
-/* =========================================
-   HALAMAN KELOLA INVENTARIS ADMIN
-========================================= */
-
 .admin-inventory-page {
     min-height: 100vh;
     background: #f4f7fc;
@@ -1747,7 +1687,6 @@ body.form-pinjam-page {
     margin: 32px auto 60px;
 }
 
-/* Banner */
 .admin-inventory-page .welcome-section {
     position: relative;
     overflow: hidden;
@@ -1795,7 +1734,6 @@ body.form-pinjam-page {
     color: rgba(255,255,255,0.12);
 }
 
-/* Notifikasi */
 .inventory-alert {
     display: flex;
     align-items: center;
@@ -1814,7 +1752,6 @@ body.form-pinjam-page {
     font-size: 18px;
 }
 
-/* Statistik */
 .admin-inventory-stats {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -1877,7 +1814,6 @@ body.form-pinjam-page {
     font-size: 25px;
 }
 
-/* Konten */
 .admin-inventory-content {
     padding: 27px;
     background: white;
@@ -1926,7 +1862,6 @@ body.form-pinjam-page {
     transform: translateY(-2px);
 }
 
-/* Tabel */
 .admin-inventory-table-wrapper {
     width: 100%;
     overflow-x: auto;
@@ -2028,7 +1963,6 @@ body.form-pinjam-page {
     color: #475569;
 }
 
-/* Tombol Aksi */
 .inventory-action-group {
     display: flex;
     align-items: center;
@@ -2094,7 +2028,6 @@ body.form-pinjam-page {
     font-size: 12px;
 }
 
-/* Data Kosong */
 .admin-inventory-empty {
     padding: 50px 20px;
     text-align: center;
@@ -2130,7 +2063,6 @@ body.form-pinjam-page {
     line-height: 1.7;
 }
 
-/* Responsif */
 @media (max-width: 1000px) {
     .admin-inventory-stats {
         grid-template-columns: repeat(2, 1fr);
@@ -2170,10 +2102,6 @@ body.form-pinjam-page {
     }
 }
 
-
-/* =========================================
-   HALAMAN TAMBAH INVENTARIS
-========================================= */
 
 .add-inventory-container {
     width: min(1100px, 92%);
@@ -2435,12 +2363,6 @@ body.form-pinjam-page {
 
 
 
-
-/* =========================================
-   FITUR TAMBAHAN: NOTIFIKASI, ALERT & CATATAN
-========================================= */
-
-/* Stack Pemberitahuan Status di Halaman Riwayat User (Card Rapi) */
 .user-notif-stack {
     display: flex;
     flex-direction: column;
@@ -2576,7 +2498,6 @@ body.form-pinjam-page {
     color: #0f172a;
 }
 
-/* Alert 5 Jam Sebelum Selesai & Warning Terlambat */
 .return-banner-stack {
     display: flex;
     flex-direction: column;
@@ -2624,7 +2545,6 @@ body.form-pinjam-page {
     line-height: 1.55;
 }
 
-/* Badge Keterangan Pengembalian di Tabel Riwayat */
 .return-status-group {
     display: flex;
     flex-direction: column;

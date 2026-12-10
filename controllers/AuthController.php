@@ -13,7 +13,6 @@ class AuthController {
         $stmt->execute([':u' => $username]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        // password_verify untuk akun baru (hash), $password === ... untuk akun lama (teks biasa)
         if (!$user || !(password_verify($password, $user['password']) || $password === $user['password'])) {
             return ['status' => false, 'msg' => 'Username atau password salah.'];
         }
@@ -40,7 +39,6 @@ class AuthController {
             return ['status' => false, 'msg' => 'Username sudah dipakai.'];
         }
 
-        // Akun baru selalu berperan sebagai 'user' (bukan admin)
         $stmt = $this->conn->prepare(
             "INSERT INTO users (nama, username, password, role)
              VALUES (:nama, :u, :p, 'user')"

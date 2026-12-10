@@ -95,7 +95,6 @@ class AdminController {
     try {
         $this->conn->beginTransaction();
 
-        // Ambil pengajuan yang akan diproses
         $stmt = $this->conn->prepare(
             "SELECT * FROM peminjaman WHERE id = :id FOR UPDATE"
         );
@@ -117,7 +116,6 @@ class AdminController {
 
         if ($statusBaru === 'disetujui') {
 
-            // Kunci data inventaris selama pemeriksaan
             $stmtItem = $this->conn->prepare(
                 "SELECT jenis, jumlah_total, jumlah_tersedia
                  FROM ruangan_alat
@@ -132,7 +130,6 @@ class AdminController {
                 return ['status' => false, 'msg' => 'Inventaris tidak ditemukan.'];
             }
 
-            // Hitung peminjaman lain yang jadwalnya bertabrakan
             $sqlBentrok = "SELECT COALESCE(SUM(jumlah), 0) AS total_terpakai
                            FROM peminjaman
                            WHERE ruangan_alat_id = :id
@@ -169,7 +166,6 @@ class AdminController {
                 ];
             }
 
-            // Periksa stok fisik yang belum dikembalikan
             $upd = $this->conn->prepare(
                 "UPDATE ruangan_alat
                  SET jumlah_tersedia = jumlah_tersedia - :qty,
@@ -191,7 +187,6 @@ class AdminController {
             }
         }
 
-        // Perbarui status pengajuan
         $stmtUpdate = $this->conn->prepare(
             "UPDATE peminjaman
              SET status = :s,
