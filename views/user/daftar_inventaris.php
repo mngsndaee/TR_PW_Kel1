@@ -55,6 +55,13 @@ $totalTersedia = count(array_filter($rows, fn($r) => $r['status'] === 'tersedia'
         <div class="welcome-icon">🔬</div>
     </section>
 
+    <?php if ($pesan): ?>
+        <div class="approval-alert" style="margin-top: 20px;">
+            <span>ℹ</span>
+            <?= htmlspecialchars($pesan) ?>
+        </div>
+    <?php endif; ?>
+
     <section class="stats-grid">
         <div class="stat-card">
             <span>Total Inventaris</span>

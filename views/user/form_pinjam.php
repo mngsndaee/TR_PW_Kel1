@@ -1,4 +1,3 @@
-
 <?php
 session_start();
 
@@ -19,6 +18,8 @@ $item = $stmt->fetch(PDO::FETCH_ASSOC);
 if (!$item) {
     die("Item tidak ditemukan.");
 }
+
+$stokTersedia = max(0, (int)$item['jumlah_tersedia']);
 ?>
 
 <!DOCTYPE html>
@@ -72,9 +73,11 @@ if (!$item) {
             <small>INVENTARIS YANG DIPILIH</small>
             <h2><?= htmlspecialchars($item['nama']) ?></h2>
             <p>
-                Jenis: <?= htmlspecialchars($item['jenis']) ?>
+                Jenis: <?= htmlspecialchars(ucfirst($item['jenis'])) ?>
                 &nbsp; | &nbsp;
                 Lokasi: <?= htmlspecialchars($item['lokasi'] ?? '-') ?>
+                &nbsp; | &nbsp;
+                Tersedia: <strong><?= $stokTersedia ?> / <?= (int)$item['jumlah_total'] ?> unit</strong>
             </p>
         </div>
     </section>
@@ -89,7 +92,7 @@ if (!$item) {
         <form id="formPinjam" method="POST" action="proses_pinjam.php">
 
             <input type="hidden" name="ruangan_alat_id"
-                   value="<?= $item['id'] ?>">
+                   value="<?= (int)$item['id'] ?>">
 
             <div class="loan-form-grid">
 
@@ -118,6 +121,13 @@ if (!$item) {
                 </div>
 
                 <div class="form-group full-width">
+                    <label for="jumlah">Jumlah Pinjam (Tersedia: <?= $stokTersedia ?> unit)</label>
+                    <input type="number" id="jumlah" name="jumlah"
+                           min="1" max="<?= max(1, $stokTersedia) ?>"
+                           value="1" required>
+                </div>
+
+                <div class="form-group full-width">
                     <label for="keperluan">Keperluan Peminjaman</label>
                     <textarea id="keperluan" name="keperluan"
                               placeholder="Tuliskan tujuan peminjaman..."
@@ -131,7 +141,7 @@ if (!$item) {
                     Batal
                 </a>
 
-                <button type="submit">
+                <button type="submit" <?= ($stokTersedia <= 0 || $item['status'] !== 'tersedia') ? 'disabled' : '' ?>>
                     Ajukan Peminjaman →
                 </button>
             </div>

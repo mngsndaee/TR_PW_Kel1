@@ -72,6 +72,7 @@ input, select, textarea {
     border: 1px solid #cbd5e1;
     border-radius: 7px;
     margin-top: 6px;
+    font-family: inherit;
     font-size: 14px;
     background: white;
 }
@@ -1239,6 +1240,16 @@ body.form-pinjam-page {
     color: #1e40af;
 }
 
+.history-status.belum-kembali {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.history-status.sudah-kembali {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
 .history-status.lainnya {
     background: #f1f5f9;
     color: #475569;
@@ -2021,7 +2032,15 @@ body.form-pinjam-page {
 .inventory-action-group {
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
+}
+
+.inventory-action-group form,
+.inventory-delete-form {
+    margin: 0 !important;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
 }
 
 .inventory-edit-button,
@@ -2029,12 +2048,18 @@ body.form-pinjam-page {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 8px 11px;
+    gap: 5px;
+    height: 32px;
+    padding: 0 12px;
+    margin: 0;
     border: none;
     border-radius: 7px;
     text-decoration: none;
-    font-size: 11px;
+    font-family: inherit;
+    font-size: 11.5px;
     font-weight: 700;
+    line-height: 1;
+    box-sizing: border-box;
     cursor: pointer;
     white-space: nowrap;
     transition: 0.2s ease;
@@ -2409,3 +2434,293 @@ body.form-pinjam-page {
 }
 
 
+
+
+/* =========================================
+   FITUR TAMBAHAN: NOTIFIKASI, ALERT & CATATAN
+========================================= */
+
+/* Stack Pemberitahuan Status di Halaman Riwayat User (Card Rapi) */
+.user-notif-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.history-page .user-notif-box {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 22px;
+    border-radius: 14px;
+    background: #ffffff;
+    border: 1px solid #edf1f7;
+    border-left: 4px solid #16a34a;
+    box-shadow: 0 4px 15px rgba(15, 35, 70, 0.05);
+    transition: opacity 0.18s ease, transform 0.18s ease;
+}
+
+.history-page .user-notif-box.approved {
+    background: #ffffff;
+    border-color: #edf1f7;
+    border-left: 4px solid #16a34a;
+    color: #1e293b;
+}
+
+.history-page .user-notif-box.rejected {
+    background: #ffffff;
+    border-color: #edf1f7;
+    border-left: 4px solid #dc2626;
+    color: #1e293b;
+}
+
+.history-page .user-notif-main {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    flex: 1;
+}
+
+.history-page .user-notif-badge {
+    width: 42px;
+    height: 42px;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.history-page .user-notif-box.approved .user-notif-badge {
+    background: #dcfce7;
+    color: #16a34a;
+}
+
+.history-page .user-notif-box.rejected .user-notif-badge {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+.history-page .user-notif-content {
+    flex: 1;
+}
+
+.history-page .user-notif-title {
+    font-size: 14.5px;
+    color: #1e293b;
+    margin-bottom: 4px;
+}
+
+.history-page .user-notif-title strong {
+    color: #0f172a;
+}
+
+.history-page .user-notif-title span {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #64748b;
+}
+
+.history-page .user-notif-subtext {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #64748b;
+}
+
+.history-page .user-notif-note {
+    margin-top: 10px;
+    padding: 10px 14px;
+    border-radius: 9px;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #334155;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+}
+
+.history-page .user-notif-note strong {
+    color: #1e293b;
+}
+
+.history-page .notif-dismiss-form {
+    margin: 0 !important;
+    padding: 0;
+    flex-shrink: 0;
+}
+
+.history-page .notif-close-btn {
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid #e2e8f0;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    margin: 0;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    transition: 0.15s ease;
+}
+
+.history-page .notif-close-btn:hover {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Alert 5 Jam Sebelum Selesai & Warning Terlambat */
+.return-banner-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.return-alert-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border-left: 5px solid;
+    box-shadow: 0 4px 14px rgba(15, 35, 70, 0.05);
+}
+
+.return-alert-box.warning-overdue {
+    background: #fef2f2;
+    border-color: #dc2626;
+    color: #991b1b;
+}
+
+.return-alert-box.alert-soon {
+    background: #fffbeb;
+    border-color: #d97706;
+    color: #92400e;
+}
+
+.return-alert-icon {
+    font-size: 22px;
+    line-height: 1.2;
+    flex-shrink: 0;
+}
+
+.return-alert-body strong {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.return-alert-body p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+/* Badge Keterangan Pengembalian di Tabel Riwayat */
+.return-status-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    margin-top: 6px;
+}
+
+.return-note-badge {
+    display: inline-block;
+    padding: 4px 9px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.return-note-badge.belum {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.return-note-badge.overdue {
+    background: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fca5a5;
+}
+
+.return-note-badge.soon {
+    background: #ffedd5;
+    color: #c2410c;
+    border: 1px solid #fdba74;
+}
+
+.return-note-badge.returned {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.admin-note-preview {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #334155;
+    line-height: 1.5;
+}
+
+/* Form Note Admin di Halaman Approval */
+.approval-table .approval-note-form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 245px;
+    margin: 0 !important;
+}
+
+.approval-table .approval-note-input {
+    width: 100%;
+    max-width: none;
+    min-height: 70px;
+    padding: 10px 12px;
+    margin: 0;
+    background: #f8fafc;
+    border: 1px solid #dce3ed;
+    border-radius: 9px;
+    color: #26364d;
+    font-family: inherit;
+    font-size: 12.5px;
+    line-height: 1.5;
+    box-sizing: border-box;
+    resize: vertical;
+    transition: 0.2s ease;
+}
+
+.approval-table .approval-note-input::placeholder {
+    color: #94a3b8;
+}
+
+.approval-table .approval-note-input:focus {
+    outline: none;
+    background: #ffffff;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.approval-table .approval-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.approval-table .approval-actions .approval-btn {
+    flex: 1;
+    height: 33px;
+    padding: 0 12px;
+    font-family: inherit;
+    font-size: 12px;
+}
